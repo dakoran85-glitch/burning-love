@@ -656,17 +656,21 @@ h2,h3{text-wrap:balance}
   var box=document.getElementById('snd'),btn=document.getElementById('sndBtn'),vol=document.getElementById('sndVol');
   var muted=false;try{muted=localStorage.getItem('bl-mute')==='1';var v=localStorage.getItem('bl-vol');if(v)vol.value=v}catch(e){}
   function ui(){var on=started&&!muted;box.classList.toggle('on',on);btn.setAttribute('aria-pressed',muted?'true':'false');
-    btn.setAttribute('aria-label',muted?'배경 음악 켜기':'배경 음악 끄기');btn.innerHTML='<span aria-hidden="true">'+(muted?'🔇':'🔊')+'</span>'}
+    btn.setAttribute('aria-label',muted?'배경 음악 켜기':'배경 음악 끄기');btn.innerHTML='<span aria-hidden="true">'+(muted?'🔇':(done?'▶':'🔊'))+'</span>';if(done&&!muted){btn.setAttribute('aria-label','배경 음악 다시 듣기')}}
   function apply(){if(!ready)return;player.setVolume(+vol.value);if(muted||+vol.value===0){player.mute()}else{player.unMute()}}
-  function play(){want=true;if(!ready||muted)return;apply();player.playVideo();started=true;ui()}
+  var done=false,timer=null;
+  function finish(){if(done)return;done=true;started=false;clearInterval(timer);try{player.pauseVideo()}catch(_){}ui()}
+  function watch(){clearInterval(timer);timer=setInterval(function(){try{var d=player.getDuration(),t=player.getCurrentTime();
+    if(d>0){var left=d-t;if(left<4&&!muted){player.setVolume(Math.max(0,Math.round(+vol.value*left/4)))}if(left<0.6)finish()}}catch(_){}},250)}
+  function play(){want=true;if(!ready||muted)return;if(done){done=false;player.seekTo(0,true)}apply();player.playVideo();started=true;watch();ui()}
   window.onYouTubeIframeAPIReady=function(){
-    player=new YT.Player('ytp',{width:200,height:200,videoId:VID,playerVars:{autoplay:0,controls:0,loop:1,playlist:VID,playsinline:1},
-      events:{onReady:function(){ready=true;if(want)play()}}});
+    player=new YT.Player('ytp',{width:200,height:200,videoId:VID,playerVars:{autoplay:0,controls:0,playsinline:1,rel:0},
+      events:{onReady:function(){ready=true;if(want)play()},onStateChange:function(e){if(e.data===0)finish()}}});
   };
   var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
-  function first(){document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(!muted)play()}
+  function first(e){if(e&&box.contains(e.target))return;document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(!muted)play()}
   document.addEventListener('pointerdown',first,true);document.addEventListener('keydown',first,true);
-  btn.addEventListener('click',function(e){e.stopPropagation();muted=!muted;try{localStorage.setItem('bl-mute',muted?'1':'0')}catch(_){}
+  btn.addEventListener('click',function(e){e.stopPropagation();if(!muted&&!started){play();return}muted=!muted;try{localStorage.setItem('bl-mute',muted?'1':'0')}catch(_){}
     if(!muted){play()}else{apply()}ui()});
   vol.addEventListener('input',function(){try{localStorage.setItem('bl-vol',vol.value)}catch(_){}if(+vol.value>0&&muted){muted=false;try{localStorage.setItem('bl-mute','0')}catch(_){}play()}apply();ui()});
   ui();
