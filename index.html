@@ -40,6 +40,7 @@ h2,h3{text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <noscript><style>.gate{display:none!important}</style></noscript>
+<script>try{(function(){var q=location.search.match(/mode=(day|night)/),s=localStorage.getItem('bl-mode'),h=new Date().getHours();if(q?q[1]==='night':(s?s==='night':(h>=19||h<6)))document.documentElement.classList.add('night')})()}catch(e){}</script>
 </head>
 <body>
 
@@ -116,13 +117,14 @@ h2,h3{text-wrap:balance}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">Burning Love<small>버닝러브</small></a>
+    <button class="dn" id="dnBtn" type="button" aria-label="리버데일의 밤으로 바꾸기" title="낮/밤 바꾸기"><span class="d">☀</span><span class="n">☾</span></button>
     <nav class="nav" aria-label="구역 이동">
-      <a href="#info">공연 정보</a><a href="#story">줄거리</a><a href="#cast">출연진</a><a href="#quiz">나는 누구?</a><a href="#venue">오시는 길</a>
+      <a href="#info">공연 정보</a><a href="#story">줄거리</a><a href="#cast">출연진</a><a href="#quiz">나는 누구?</a><a href="#idcard">주민증</a><a href="#venue">오시는 길</a>
     </nav>
     <a class="btn apply" href="https://m.site.naver.com/2mFTv" target="_blank" rel="noopener">관람 신청</a>
   </div>
   <nav class="mtabs" id="mtabs" aria-label="구역 이동">
-    <a href="#info">공연 정보</a><a href="#story">줄거리</a><a href="#cast">출연진</a><a href="#quiz">인물 테스트</a><a href="#venue">오시는 길</a><a href="#invite">모시는 글</a><a href="#club">헛지컬</a><a href="#staff">제작진</a><a href="#review">관람평</a>
+    <a href="#info">공연 정보</a><a href="#story">줄거리</a><a href="#cast">출연진</a><a href="#quiz">인물 테스트</a><a href="#idcard">주민증</a><a href="#venue">오시는 길</a><a href="#invite">모시는 글</a><a href="#club">헛지컬</a><a href="#staff">제작진</a><a href="#review">관람평</a>
   </nav>
 </header>
 
@@ -191,7 +193,24 @@ h2,h3{text-wrap:balance}
 .more li a{display:flex;gap:8px;align-items:center;padding:12px 14px;border-radius:12px;background:#fff8ec;border:1.5px solid rgba(43,21,17,.2);text-decoration:none;font:700 15px/1.3 var(--body)}
 .more li a span{font:400 13px/1 var(--display);color:var(--brick)}
 .more li a:hover{border-color:var(--brick)}
-@media(min-width:760px){.more ol{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:760px){.more ol{grid-template-columns:repeat(3,1fr)}}
+.menu{background:#fffaf0;position:relative}
+.mn-head{text-align:center}
+.mn-head small{display:block;font:700 11px/1 var(--body);letter-spacing:.28em;color:var(--brick)}
+.mn-head b{display:block;font:400 clamp(36px,9vw,52px)/1.1 var(--display);margin-top:8px}
+.mn-head span{display:inline-block;margin-top:8px;padding:5px 14px;border-radius:999px;background:var(--ink);color:#ffcf85;font:400 15px/1 var(--display);letter-spacing:.06em}
+.mn-check{height:14px;margin:18px -22px 6px;background:repeating-conic-gradient(var(--brick) 0 25%,#fffaf0 0 50%) 0 0/14px 14px}
+.mn-cat{margin:18px 0 6px;font:700 13px/1.3 var(--body);letter-spacing:.12em;color:var(--brick);text-transform:uppercase;text-align:center}
+.mn-list{list-style:none;margin:0;padding:0}
+.mn-list li{display:flex;align-items:flex-end;gap:8px;padding:8px 0}
+.mn-list .it{font:700 17px/1.35 var(--serif)}
+.mn-list .it em{display:block;font:400 13px/1.4 var(--body);font-style:normal;color:#6b4a38}
+.mn-list i{flex:1;border-bottom:2px dotted rgba(43,21,17,.45);margin-bottom:6px;min-width:20px}
+.mn-list .pr{font:400 clamp(18px,4.6vw,22px)/1.2 var(--display);color:var(--brick);white-space:nowrap}
+.mn-note{margin-top:16px;padding:12px 14px;border:1.5px dashed var(--brick);border-radius:10px;font:400 14.5px/1.6 var(--body)}
+.mn-note b{color:var(--brick);margin-right:6px}
+.mn-sign{margin-top:12px;text-align:right;font:700 13px/1.5 var(--serif);color:#6b4a38}
+@media(min-width:760px){.mn-check{margin:18px -34px 6px}}
 .note{margin-top:16px;padding:14px 16px;border-radius:12px;background:#fde7c5;font:500 15px/1.6 var(--body)}
 @media(min-width:760px){.ticket{grid-template-columns:1fr 260px}.ticket .stub{border-top:0;border-left:2px dashed #fff8ec}.ticket .main{padding:34px 34px}}
 </style>
@@ -200,17 +219,22 @@ h2,h3{text-wrap:balance}
     <p class="eyebrow">Information</p>
     <h2 class="h2">공연 정보</h2>
     <div class="ticket">
-      <div class="main">
-        <div class="date">2027. 1. 23.<small>SAT</small></div>
-        <div class="shows" aria-label="공연 시간"><span>14:00</span><span>18:00</span></div>
-        <dl class="facts">
-          <div><dt>작품</dt><dd>뮤지컬 〈버닝러브〉 (원작 〈ALL SHOOK UP〉)</dd></div>
-          <div><dt>장소</dt><dd>구미 강동문화복지회관 천생아트홀</dd></div>
-          <div><dt>시간</dt><dd>14:00, 18:00 총 2회 · 러닝타임 약 90분</dd></div>
-          <div><dt>관람 안내</dt><dd>초등학생 이하는 보호자 동반이 필수입니다.</dd></div>
-          <div><dt>주최</dt><dd>경북교육뮤지컬연구회 헛지컬 구미본부</dd></div>
-        </dl>
-        <p class="note">신청은 회차를 고르는 짧은 양식으로 받습니다. 가족, 동료와 함께 신청해 주세요.</p>
+      <div class="main menu">
+        <div class="mn-head"><small>RIVERDALE DINER · EST. 1955</small><b>오늘의 메뉴</b><span>2027. 1. 23. SAT</span></div>
+        <div class="mn-check" aria-hidden="true"></div>
+        <h3 class="mn-cat">Today's Special · 공연 회차</h3>
+        <ul class="mn-list">
+          <li><span class="it">마티네 세트<em>오후 공연</em></span><i></i><span class="pr">14:00</span></li>
+          <li><span class="it">이브닝 세트<em>저녁 공연</em></span><i></i><span class="pr">18:00</span></li>
+        </ul>
+        <h3 class="mn-cat">Full Course · 코스 안내</h3>
+        <ul class="mn-list">
+          <li><span class="it">로큰롤 로맨틱 코미디 풀코스<em>엘비스 프레슬리 명곡 곁들임</em></span><i></i><span class="pr">약 90분</span></li>
+          <li><span class="it">오늘의 요리<em>뮤지컬 〈버닝러브〉, 원작 〈ALL SHOOK UP〉</em></span><i></i><span class="pr">1인분</span></li>
+          <li><span class="it">식당 위치<em>구미 강동문화복지회관</em></span><i></i><span class="pr">천생아트홀</span></li>
+        </ul>
+        <p class="mn-note"><b>주방장 안내</b> 초등학생 이하 손님은 보호자와 함께 오셔야 합니다. 신청은 회차를 고르는 짧은 양식으로 받습니다.</p>
+        <p class="mn-sign">주방장 · 경북교육뮤지컬연구회 헛지컬 구미본부</p>
       </div>
       <div class="stub">
         <p>1955년 여름,<br>단 하루 24시간의 사랑</p>
@@ -224,11 +248,12 @@ h2,h3{text-wrap:balance}
         <li><a href="#story"><span>01</span>줄거리</a></li>
         <li><a href="#cast"><span>02</span>출연진 소개</a></li>
         <li><a href="#quiz"><span>03</span>나와 닮은 인물 테스트</a></li>
-        <li><a href="#venue"><span>04</span>오시는 길</a></li>
-        <li><a href="#invite"><span>05</span>모시는 글</a></li>
-        <li><a href="#club"><span>06</span>헛지컬 신입회원 모집</a></li>
-        <li><a href="#staff"><span>07</span>제작진</a></li>
-        <li><a href="#review"><span>08</span>관람평 남기기</a></li>
+        <li><a href="#idcard"><span>04</span>리버데일 주민증</a></li>
+        <li><a href="#venue"><span>05</span>오시는 길</a></li>
+        <li><a href="#invite"><span>06</span>모시는 글</a></li>
+        <li><a href="#club"><span>07</span>헛지컬 신입회원 모집</a></li>
+        <li><a href="#staff"><span>08</span>제작진</a></li>
+        <li><a href="#review"><span>09</span>관람평 남기기</a></li>
       </ol>
     </nav>
   </div>
@@ -449,6 +474,74 @@ h2,h3{text-wrap:balance}
     <div class="qbox" id="qbox" aria-live="polite"></div>
   </div>
 </section>
+
+<!-- 리버데일 주민증 -->
+<style>
+.idsec{padding:60px 0 68px;background:linear-gradient(180deg,#fde3bf,var(--paper))}
+.idsec .sub{margin-top:10px;font:400 16px/1.7 var(--body);color:#5a3a2a}
+.idform{display:flex;gap:8px;margin-top:20px;max-width:520px}
+.idform input{flex:1;min-width:0;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:#fff;font:500 16px/1 var(--body);color:var(--ink)}
+.idout{margin-top:22px;display:none;gap:12px;justify-items:center}
+.idout.on{display:grid}
+.idout canvas{width:min(560px,100%);height:auto;border-radius:14px;box-shadow:0 16px 36px rgba(60,20,10,.3)}
+.idacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.idhint{font:400 13px/1.5 var(--body);color:#6b4a38;text-align:center}
+</style>
+<section class="idsec" id="idcard">
+  <div class="wrap">
+    <p class="eyebrow">Riverdale Resident</p>
+    <h2 class="h2">리버데일 주민증 발급소</h2>
+    <p class="sub">이름을 적으면 1955년 리버데일 주민증이 나옵니다. 저장해서 함께 갈 사람에게 보내 보세요.</p>
+    <form class="idform" id="idForm" autocomplete="off">
+      <label class="sr" for="idName" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">이름</label>
+      <input id="idName" maxlength="12" placeholder="이름 (예: 홍길동)" required>
+      <button class="btn" type="submit">발급하기</button>
+    </form>
+    <div class="idout" id="idOut">
+      <canvas id="idCanvas" width="1200" height="760" role="img" aria-label="리버데일 주민증"></canvas>
+      <div class="idacts"><button class="btn" type="button" id="idSave">이미지 저장</button><button class="btn ghost" type="button" id="idShare">공유하기</button></div>
+      <p class="idhint" id="idHint">이름은 이 화면에서만 쓰이고 어디에도 저장되지 않습니다.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('idForm'),inp=document.getElementById('idName'),out=document.getElementById('idOut'),cv=document.getElementById('idCanvas'),hint=document.getElementById('idHint'),cx=cv.getContext('2d'),last='';
+  function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+  function num(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%9000;return '1955-0123-'+String(1000+h)}
+  function draw(name){
+    var W=1200,H=760;cx.clearRect(0,0,W,H);
+    var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fbefd5');g.addColorStop(1,'#efdcb6');rr(0,0,W,H,40);cx.fillStyle=g;cx.fill();
+    cx.lineWidth=10;cx.strokeStyle='#6b3a1f';rr(22,22,W-44,H-44,28);cx.stroke();cx.lineWidth=3;rr(40,40,W-80,H-80,20);cx.stroke();
+    cx.fillStyle='#a8262b';cx.fillRect(40,70,W-80,96);
+    cx.fillStyle='#fff3e0';cx.textAlign='center';cx.font='56px "Black Han Sans", sans-serif';cx.fillText('리버데일 주민증',W/2,138);
+    cx.fillStyle='#6b3a1f';cx.font='700 22px "Noto Sans KR", sans-serif';cx.fillText('RIVERDALE TOWN HALL · RESIDENT CARD · 1955',W/2,205);
+    // 사진 칸
+    cx.fillStyle='#e6d2ab';rr(90,240,300,380,16);cx.fill();cx.strokeStyle='#6b3a1f';cx.lineWidth=4;cx.stroke();
+    cx.font='150px serif';cx.fillText('🎸',240,470);
+    cx.textAlign='left';var x=440,y=290;
+    function row(k,v,big){cx.fillStyle='#a8262b';cx.font='700 24px "Noto Sans KR", sans-serif';cx.fillText(k,x,y);cx.fillStyle='#2b1511';cx.font=(big?'64px "Black Han Sans"':'700 34px "Gowun Batang"')+', serif';cx.fillText(v,x+130,y+(big?10:4));cx.strokeStyle='rgba(43,21,17,.3)';cx.lineWidth=2;cx.setLineDash([6,6]);cx.beginPath();cx.moveTo(x,y+(big?34:22));cx.lineTo(W-90,y+(big?34:22));cx.stroke();cx.setLineDash([]);y+=big?92:72}
+    row('성명',name,true);row('주민번호',num(name));row('주소','리버데일 메인 스트리트');row('특이사항','정숙 법령 위반 우려 있음');
+    cx.fillStyle='#2b1511';cx.font='700 24px "Gowun Batang", serif';cx.fillText('위 사람은 2027년 1월 23일 천생아트홀에 출두할 것.',x,y+14);
+    // 직인
+    cx.save();cx.translate(W-150,H-100);cx.rotate(-.18);cx.strokeStyle='rgba(168,38,43,.85)';cx.lineWidth=6;cx.beginPath();cx.arc(0,0,64,0,Math.PI*2);cx.stroke();cx.lineWidth=2;cx.beginPath();cx.arc(0,0,53,0,Math.PI*2);cx.stroke();
+    cx.fillStyle='rgba(168,38,43,.9)';cx.textAlign='center';cx.font='26px "Black Han Sans", sans-serif';cx.fillText('시장',0,-4);cx.fillText('마틸다',0,26);cx.restore();
+    cx.textAlign='left';cx.fillStyle='#6b3a1f';cx.font='22px "Noto Sans KR", sans-serif';cx.fillText('뮤지컬 〈버닝러브〉 2027.1.23(토) 14:00 · 18:00 구미 천생아트홀',90,H-74);
+  }
+  f.addEventListener('submit',function(e){e.preventDefault();var n=inp.value.trim().slice(0,12);if(!n)return;last=n;
+    var go=function(){draw(n);out.classList.add('on');out.scrollIntoView({behavior:'smooth',block:'center'})};
+    if(document.fonts&&document.fonts.load){Promise.all(['56px "Black Han Sans"','700 34px "Gowun Batang"','700 22px "Noto Sans KR"'].map(function(x){return document.fonts.load(x,'리버데일주민증가')})).then(go,go)}else go()});
+  function blob(cb){cv.toBlob(function(b){cb(b)},'image/png')}
+  document.getElementById('idSave').addEventListener('click',function(){var a=document.createElement('a');a.download='리버데일_주민증_'+last+'.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();hint.textContent='저장되지 않으면 이미지를 길게 눌러 저장해 주세요.'});
+  document.getElementById('idShare').addEventListener('click',function(){
+    var txt=last+' 님의 리버데일 주민증이 발급되었습니다. 1월 23일 천생아트홀에서 만나요! '+location.href.split('#')[0];
+    blob(function(b){try{var file=new File([b],'riverdale_id.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],text:txt}).catch(function(){});return}}catch(_){}
+      if(navigator.share){navigator.share({text:txt}).catch(function(){});return}
+      try{navigator.clipboard.writeText(txt);hint.textContent='소개 글을 복사했어요. 저장한 이미지와 함께 보내 주세요.'}catch(_){hint.textContent='이미지를 저장해서 보내 주세요.'}});
+  });
+})();
+</script>
 
 <!-- 오시는 길 -->
 <style>
@@ -690,6 +783,60 @@ h2,h3{text-wrap:balance}
 .scrollhint{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));z-index:59;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 14px;border:0;border-radius:999px;background:rgba(43,21,17,.78);color:#fff3e0;font:500 12.5px/1 var(--body);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:opacity .3s,visibility .3s;white-space:nowrap}
 .scrollhint i{font-style:normal;display:inline-block;animation:bob 1.4s ease-in-out infinite}
 .scrollhint.hide{opacity:0;visibility:hidden}
+.road{position:fixed;right:0;top:118px;bottom:calc(84px + env(safe-area-inset-bottom));width:12px;z-index:40;pointer-events:none;transition:opacity .3s}
+.road::before{content:"";position:absolute;left:50%;top:0;bottom:14px;width:2px;margin-left:-1px;border-radius:2px;background:repeating-linear-gradient(180deg,rgba(43,21,17,.35) 0 8px,transparent 8px 14px)}
+.road .done{position:absolute;left:50%;top:0;width:2px;margin-left:-1px;border-radius:2px;background:var(--brick);height:0}
+.road .bike{position:absolute;left:50%;top:0;font-size:16px;line-height:1;transform:translate(-50%,-50%) rotate(90deg) scaleX(-1);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.road .goal{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font-size:12px;line-height:1}
+.road.end .bike{animation:hop .5s ease-in-out 2}
+@keyframes hop{50%{transform:translate(-50%,-80%) rotate(90deg) scaleX(-1)}}
+@media(min-width:860px){.road{top:80px;right:10px;width:24px}.road::before,.road .done{width:4px;margin-left:-2px}.road .bike{font-size:26px}.road .goal{font-size:20px}}
+/* 낮·밤 전환 버튼 */
+.dn{flex:none;display:inline-flex;align-items:center;gap:2px;height:24px;padding:2px;border-radius:999px;border:1.5px solid rgba(43,21,17,.3);background:#fff3e0;cursor:pointer;font:700 12px/1 var(--body)}
+.dn span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:#a07a5a}
+.dn .d{background:#f2a33a;color:#fff}
+html.night .dn{background:#1d1033;border-color:#ff3d8b}
+html.night .dn .d{background:transparent;color:#8c7aa8}
+html.night .dn .n{background:#ff3d8b;color:#fff;box-shadow:0 0 8px #ff3d8b}
+/* 리버데일의 밤: 네온 */
+html.night{--paper:#120a1f;--peach:#1b0f2e;color-scheme:dark}
+html.night body{background:#120a1f}
+html.night .top{background:rgba(18,10,31,.92);border-bottom-color:#ff3d8b55}
+html.night .brand{color:#ff5fa2;text-shadow:0 0 6px #ff3d8b,0 0 16px #ff3d8b}
+html.night .brand small,html.night .nav a{color:#f3e6ff}
+html.night .mtabs a{background:#1d1033;color:#f3e6ff;border-color:#5b3a8a}
+html.night .mtabs a.on{background:#ff3d8b;border-color:#ff3d8b;color:#fff;box-shadow:0 0 10px #ff3d8b}
+html.night .hero{background:radial-gradient(80% 50% at 50% 0,#3b1466 0,transparent 70%),linear-gradient(180deg,#0b0620,#1a0b33 55%,#120a1f)}
+html.night .poster{border-color:#ff3d8b;box-shadow:0 0 0 2px #3df2ff,0 0 26px #ff3d8b,0 0 60px rgba(255,61,139,.45)}
+html.night .hero-text .kicker{color:#3df2ff;text-shadow:0 0 8px #3df2ff}
+html.night .hero-text h2{color:#fff;text-shadow:0 0 4px #fff,0 0 12px #ff3d8b,0 0 30px #ff3d8b;animation:flick 5s infinite}
+@keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
+html.night .chip{background:transparent;color:#3df2ff;border-color:#3df2ff;box-shadow:0 0 8px rgba(61,242,255,.5),inset 0 0 8px rgba(61,242,255,.3)}
+html.night .chip.red{color:#fff;background:#ff3d8b;border-color:#ff3d8b;box-shadow:0 0 12px #ff3d8b}
+html.night .dday{color:#f3e6ff}
+html.night .dday b{color:#ffe14d;text-shadow:0 0 8px #ffb300}
+html.night .btn.ghost{color:#3df2ff;border-color:#3df2ff}
+html.night .btn.apply:not(.dock .btn){box-shadow:0 0 14px rgba(255,61,139,.7)}
+html.night .awning{background:repeating-linear-gradient(90deg,#ff3d8b 0 28px,#3df2ff 28px 56px);filter:drop-shadow(0 0 8px #ff3d8b)}
+html.night .eyebrow{color:#3df2ff;text-shadow:0 0 6px rgba(61,242,255,.7)}
+html.night .h2,html.night .cast .big{color:#fff;text-shadow:0 0 6px #ff3d8b,0 0 18px #ff3d8b}
+html.night .cast .big{color:#ff5fa2}
+html.night .info,html.night .venue,html.night .club{background:#120a1f}
+html.night .cast,html.night .staff{background:linear-gradient(180deg,#120a1f,#1b0f2e)}
+html.night .invite,html.night .idsec{background:linear-gradient(180deg,#1b0f2e,#120a1f)}
+html.night .review{background:#1b0f2e}
+html.night .ticket,html.night .staff details{box-shadow:0 0 0 2px #ff3d8b,0 0 22px rgba(255,61,139,.45)}
+html.night .more .lbl,html.night .sponsors dt{color:#ff5fa2}
+html.night .more li a{background:#1d1033;color:#f3e6ff;border-color:#5b3a8a}
+html.night .more li a span{color:#3df2ff}
+html.night .sponsors,html.night .fine,html.night .idsec .sub,html.night .idhint{color:#e6d9f5}
+html.night .lead{border-color:#ff3d8b;box-shadow:0 0 22px rgba(255,61,139,.45)}
+html.night .jukebox{box-shadow:0 0 0 3px #f4f4f4,0 0 0 5px #8a9096,0 0 60px rgba(255,61,139,.7),0 26px 60px rgba(0,0,0,.6)}
+html.night .road::before{background:repeating-linear-gradient(180deg,rgba(61,242,255,.6) 0 8px,transparent 8px 14px)}
+html.night .road .done{background:#ff3d8b;box-shadow:0 0 8px #ff3d8b}
+html.night .scrollhint{background:rgba(255,61,139,.85)}
+html.night .idform input{background:#1d1033;color:#fff;border-color:#ff3d8b}
+html.night .foot{background:#0b0614}
 #ytwrap{position:fixed;left:-9999px;top:0;width:200px;height:200px;overflow:hidden}
 </style>
 <div class="dock" id="dock">
@@ -702,12 +849,23 @@ h2,h3{text-wrap:balance}
     <a class="btn apply" href="https://m.site.naver.com/2mFTv" target="_blank" rel="noopener">관람 신청하기</a>
   </div>
 </div>
+<div class="road" id="road" aria-hidden="true"><span class="done" id="roadDone"></span><span class="bike">🏍️</span><span class="goal" title="천생아트홀">🎭</span></div>
 <button class="scrollhint" id="scrollHint" type="button" aria-label="아래로 내려 보기">아래로 내려 보세요 <i aria-hidden="true">↓</i></button>
 <div id="ytwrap" aria-hidden="true"><div id="ytp"></div></div>
 <script>
+/* 낮·밤: 저녁 7시~아침 6시는 밤, 직접 고르면 그 선택을 기억 */
+(function(){var b=document.getElementById('dnBtn'),root=document.documentElement,saved=null;try{saved=localStorage.getItem('bl-mode')}catch(e){}
+  var q=location.search.match(/mode=(day|night)/);var h=new Date().getHours();
+  var night=q?q[1]==='night':(saved?saved==='night':(h>=19||h<6));
+  function set(n){root.classList.toggle('night',n);b.setAttribute('aria-label',n?'리버데일의 낮으로 바꾸기':'리버데일의 밤으로 바꾸기')}
+  set(night);b.addEventListener('click',function(){night=!night;set(night);try{localStorage.setItem('bl-mode',night?'night':'day')}catch(e){}});
+})();
 /* 아래로 내려 보세요: 맨 아래에 닿으면 숨김 */
 (function(){var h=document.getElementById('scrollHint');
-  function chk(){var end=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-140;h.classList.toggle('hide',end)}
+  var road=document.getElementById('road'),bike=road.querySelector('.bike'),done=document.getElementById('roadDone');
+  function chk(){var de=document.documentElement,max=de.scrollHeight-window.innerHeight,pr=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    var end=window.scrollY+window.innerHeight>=de.scrollHeight-140;h.classList.toggle('hide',end);
+    var H=road.clientHeight-22;bike.style.top=(pr*H)+'px';done.style.height=(pr*H)+'px';road.classList.toggle('end',pr>0.995)}
   window.addEventListener('scroll',chk,{passive:true});window.addEventListener('resize',chk);chk();
   h.addEventListener('click',function(){window.scrollBy({top:window.innerHeight*0.8,behavior:'smooth'})});
 })();
