@@ -274,10 +274,16 @@ h2,h3{text-wrap:balance}
 .lead p{font:400 15px/1.65 var(--body);margin-top:8px;color:#f1e2cc}
 @media(min-width:760px){.leads{grid-template-columns:1fr 1fr;gap:24px}}
 /* 쥬크박스 */
-.jukebox{margin:44px auto 0;width:min(760px,100%);background:linear-gradient(180deg,#7a1d22,#4a0f13);border-radius:180px 180px 22px 22px;padding:26px 16px 20px;box-shadow:0 20px 50px rgba(60,10,10,.35),inset 0 0 0 4px #c98a2b,inset 0 0 0 10px #5a1418,inset 0 0 0 13px #ffcf85}
-.jb-top{text-align:center;color:#ffcf85;padding:18px 0 6px}
-.jb-top small{display:block;font:700 11px/1 var(--body);letter-spacing:.3em;color:#ffb3a0}
-.jb-top b{display:block;font:400 clamp(26px,6vw,36px)/1.15 var(--script);margin-top:8px;text-shadow:0 0 12px rgba(255,170,80,.7)}
+.jukebox{--chrome:linear-gradient(180deg,#fff 0,#c9ced3 38%,#7e858c 52%,#e8ebee 100%);position:relative;margin:48px auto 0;width:min(760px,100%);padding:12px;border-radius:210px 210px 30px 30px;background:linear-gradient(180deg,#ff3b4a,#ff8a1f 18%,#ffe14d 36%,#47d68f 54%,#33a8ff 72%,#9a5cff 88%,#ff3b4a) 0 0/100% 300%;box-shadow:0 0 0 3px #f4f4f4,0 0 0 5px #8a9096,0 0 34px rgba(255,150,60,.55),0 26px 60px rgba(40,10,10,.45);animation:rim 8s linear infinite}
+@keyframes rim{to{background-position:0 300%}}
+.jb-cab{position:relative;border-radius:198px 198px 20px 20px;padding:30px 46px 22px;background:linear-gradient(90deg,#3e1c0d,#7a3d1c 12%,#5b2a12 30%,#4a210e 50%,#5b2a12 70%,#7a3d1c 88%,#3e1c0d);box-shadow:inset 0 0 0 3px #e8ebee,inset 0 0 0 5px #6d737a,inset 0 0 40px rgba(0,0,0,.5)}
+.jb-cab::before,.jb-cab::after{content:"";position:absolute;top:150px;bottom:190px;width:16px;border-radius:8px;border:2px solid #e8ebee;background:radial-gradient(circle,rgba(255,255,255,.9) 0 2px,transparent 2.6px) 0 0/16px 24px,radial-gradient(circle,rgba(255,255,255,.7) 0 1.5px,transparent 2px) 4px 9px/16px 31px,linear-gradient(180deg,#ff4d5a,#ff9d2e 30%,#ffe14d 50%,#47d68f 70%,#33a8ff);box-shadow:0 0 14px rgba(255,190,80,.8);animation:bub 2.6s linear infinite}
+.jb-cab::before{left:15px}.jb-cab::after{right:15px;animation-duration:3.1s}
+@keyframes bub{to{background-position:0 -240px,4px -269px,0 0}}
+.jb-top{position:relative;text-align:center;padding:26px 0 12px}
+.jb-top::before{content:"";display:block;width:84px;height:16px;margin:0 auto 10px;border-radius:84px 84px 4px 4px;background:var(--chrome);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.jb-top small{display:block;font:700 11px/1 var(--body);letter-spacing:.3em;color:#ffd9a8}
+.jb-top b{display:block;font:400 clamp(30px,7vw,44px)/1.1 var(--script);margin-top:6px;color:#fff6d6;text-shadow:0 0 6px #ffb347,0 0 16px #ff7a1a,0 0 28px #ff3b4a}
 .jb-body{display:grid;grid-template-columns:58% minmax(0,1fr);grid-template-areas:"info info" "photo keys";margin:14px 2px 0}
 .jb-info{grid-area:info;background:#140b08;border-radius:14px 14px 0 0;padding:14px 18px 12px;color:#fff3e0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .jb-info .code{font:400 14px/1 var(--display);color:#ffb3a0;letter-spacing:.1em}
@@ -288,22 +294,27 @@ h2,h3{text-wrap:balance}
 .jb-photo{grid-area:photo;position:relative;display:flex;flex-direction:column;background:#140b08;border-radius:0 0 14px 14px;padding:2px 12px 12px}
 .jb-photo::after{content:"";position:absolute;top:0;right:-14px;width:14px;height:14px;background:radial-gradient(circle at 100% 100%,transparent 13.5px,#140b08 14px)}
 .jb-photo .ph{position:relative;flex:1;aspect-ratio:720/869}
-.jb-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:8px;border:2px solid #ffcf85}
+.jb-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:6px;border:3px solid #e8ebee;box-shadow:0 0 0 1px #6d737a}
 .jb-disc{position:absolute;right:2px;bottom:2px;width:52px;height:52px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#2a2a2a 2px 4px);box-shadow:0 4px 12px rgba(0,0,0,.6)}
 .jb-disc::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--brick);border:2px solid #ffcf85}
 .jb-disc.spin{animation:spin 1.2s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .jb-body.flip .jb-photo img,.jb-body.flip .jb-info>*{animation:flipin .45s ease-out}
 @keyframes flipin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.jb-keys{grid-area:keys;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;padding:14px 0 0 14px}
-.jb-key{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border-radius:7px;border:2px solid #d9d4cc;background:linear-gradient(180deg,#fffaf0 0,#fff3e0 55%,#ecd6b0 100%);box-shadow:inset 0 -3px 0 rgba(120,60,20,.25),0 3px 0 #3a0a0d;color:var(--ink);cursor:pointer;font:inherit;transition:transform .1s,box-shadow .1s}
-.jb-key .code{font:400 12px/1 var(--display);color:#fff;background:var(--brick);padding:3px 7px;border-radius:999px;letter-spacing:.06em}
-.jb-key b{font:700 15px/1.2 var(--body);white-space:nowrap}
-.jb-key:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 rgba(120,60,20,.25),0 1px 0 #3a0a0d}
-.jb-key.on{background:linear-gradient(180deg,#ffe6a8,#ffcf85);border-color:#ffcf85;box-shadow:0 0 0 2px rgba(255,207,133,.4),0 0 18px rgba(255,170,80,.75),0 1px 0 #3a0a0d;transform:translateY(2px)}
-.jb-grill{height:18px;margin:18px 30px 0;border-radius:9px;background:repeating-linear-gradient(90deg,#c98a2b 0 4px,transparent 4px 10px);opacity:.7}
-@media(min-width:760px){.jukebox{padding:30px 26px 24px}.jb-keys{gap:10px;padding-left:18px}.jb-key b{font-size:17px}}
-@media(max-width:759px){.jukebox{border-radius:110px 110px 18px 18px;padding-top:34px}.jb-body{grid-template-columns:56% minmax(0,1fr)}.jb-photo{padding:2px 8px 8px}.jb-keys{gap:6px;padding:10px 0 0 10px}.jb-key b{font-size:13px}.jb-key .code{font-size:10px;padding:2px 6px}.jb-disc{width:40px;height:40px}.jb-info{padding:12px 14px 10px}}
+.jb-keys{grid-area:keys;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:7px;padding:14px 0 0 14px}
+.jb-key{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border-radius:3px;border:2px solid #d7dbdf;background:#fffdf4;box-shadow:inset 0 4px 0 #d8323a,inset 0 -4px 0 #2c63c9,0 2px 0 #1a0805,0 0 0 1px #6d737a;color:#1f140f;cursor:pointer;font:inherit;transition:transform .1s,box-shadow .15s,background .15s}
+.jb-key .code{font:400 12px/1 var(--display);color:#d8323a;letter-spacing:.08em}
+.jb-key b{font:700 15px/1.2 var(--serif);white-space:nowrap}
+.jb-key:hover{background:#fff6dc}
+.jb-key:active{transform:translateY(2px)}
+.jb-key.on{background:#fff1b8;box-shadow:inset 0 4px 0 #d8323a,inset 0 -4px 0 #2c63c9,0 0 0 1px #6d737a,0 0 16px 3px rgba(255,200,80,.85)}
+.jb-key.on::after{content:"";position:absolute;right:5px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#ff3b4a;box-shadow:0 0 6px #ff3b4a}
+.jb-coin{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 0;width:min(320px,90%);padding:8px 14px;border-radius:8px;background:var(--chrome);box-shadow:0 2px 6px rgba(0,0,0,.5);font:400 12px/1 var(--display);color:#3a2a20;letter-spacing:.06em}
+.jb-coin i{width:8px;height:26px;border-radius:4px;background:#1a1a1a;box-shadow:inset 0 2px 3px #000,0 1px 0 #fff}
+.jb-grill{position:relative;height:120px;margin:16px 0 0;border-radius:60px 60px 10px 10px;background:repeating-linear-gradient(90deg,#e8ebee 0 3px,#8a9096 3px 4px,transparent 4px 13px),radial-gradient(60% 90% at 50% 40%,#ffb347,#c2410c 60%,#3e1c0d);box-shadow:inset 0 0 0 3px #e8ebee,inset 0 0 0 5px #6d737a,inset 0 8px 20px rgba(0,0,0,.5)}
+.jb-emblem{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:8px 22px;border-radius:50%;background:var(--chrome);box-shadow:0 3px 8px rgba(0,0,0,.55);font:400 22px/1 var(--script);color:#a8262b;white-space:nowrap}
+@media(min-width:760px){.jb-keys{gap:9px;padding-left:18px}.jb-key b{font-size:17px}}
+@media(max-width:759px){.jukebox{padding:9px;border-radius:150px 150px 22px 22px}.jb-cab{border-radius:141px 141px 16px 16px;padding:26px 30px 18px}.jb-cab::before,.jb-cab::after{width:10px;top:130px;bottom:170px}.jb-cab::before{left:9px}.jb-cab::after{right:9px}.jb-body{grid-template-columns:55% minmax(0,1fr)}.jb-photo{padding:2px 8px 8px}.jb-keys{gap:5px;padding:10px 0 0 9px}.jb-key b{font-size:13px}.jb-key .code{font-size:10px}.jb-disc{width:40px;height:40px}.jb-info{padding:12px 14px 10px}.jb-grill{height:90px}.jb-emblem{font-size:18px}.jb-coin{font-size:10px}}
 .fine{margin-top:18px;font:400 13px/1.6 var(--body);color:#6b4a38;text-align:center}
 </style>
 <section class="cast" id="cast">
@@ -322,14 +333,16 @@ h2,h3{text-wrap:balance}
         <figcaption><span class="tag">STARRING</span><span class="role">채드</span><span class="who">이동민</span><p>가죽 재킷을 입고 오토바이로 나타난 떠돌이 기타리스트. 조용한 마을을 뒤흔듭니다.</p></figcaption>
       </figure>
     </div>
-    <div class="jukebox" id="jukebox">
+    <div class="jukebox" id="jukebox"><div class="jb-cab">
       <div class="jb-top"><small>RIVERDALE JUKEBOX · 1955</small><b>Pick a Star</b></div>
       <div class="jb-body" id="jbWin">
         <div class="jb-info" aria-live="polite"><span class="code" id="jbCode">A1</span><span class="role" id="jbRole">짐</span><span class="who" id="jbWho">박규호</span><p id="jbDesc"></p></div>
         <div class="jb-photo"><div class="ph"><img id="jbImg" src="images/jim.jpg" width="720" height="869" alt="짐 역 박규호"></div><span class="jb-disc" id="jbDisc" aria-hidden="true"></span></div>
       <div class="jb-keys" role="group" aria-label="출연진 고르기"><button class="jb-key on" type="button" data-i="0" aria-pressed="true"><span class="code">A1</span><b>짐</b></button><button class="jb-key" type="button" data-i="1" aria-pressed="false"><span class="code">A2</span><b>실비아</b></button><button class="jb-key" type="button" data-i="2" aria-pressed="false"><span class="code">A3</span><b>로레인</b></button><button class="jb-key" type="button" data-i="3" aria-pressed="false"><span class="code">A4</span><b>데니스</b></button><button class="jb-key" type="button" data-i="4" aria-pressed="false"><span class="code">A5</span><b>산드라</b></button><button class="jb-key" type="button" data-i="5" aria-pressed="false"><span class="code">A6</span><b>마틸다</b></button><button class="jb-key" type="button" data-i="6" aria-pressed="false"><span class="code">B1</span><b>딘</b></button><button class="jb-key" type="button" data-i="7" aria-pressed="false"><span class="code">B2</span><b>얼</b></button><button class="jb-key" type="button" data-i="8" aria-pressed="false"><span class="code">B3</span><b>맥</b></button><button class="jb-key" type="button" data-i="9" aria-pressed="false"><span class="code">B4</span><b>잭</b></button><button class="jb-key" type="button" data-i="10" aria-pressed="false"><span class="code">B5</span><b>빌리</b></button><button class="jb-key" type="button" data-i="11" aria-pressed="false"><span class="code">B6</span><b>앙상블</b></button></div>
       </div>
-      <div class="jb-grill" aria-hidden="true"></div>
+      <div class="jb-coin" aria-hidden="true"><span>5¢ 1 PLAY</span><i></i><span>25¢ 6 PLAYS</span></div>
+      <div class="jb-grill" aria-hidden="true"><span class="jb-emblem">Burning Love</span></div>
+    </div>
     </div>
     <p class="fine">버튼을 누르면 쥬크박스가 그 배우를 틀어 줍니다. 출연진 사진은 공연 분위기를 담은 콘셉트 이미지입니다.</p>
   </div>
@@ -358,7 +371,8 @@ h2,h3{text-wrap:balance}
 .quiz .eyebrow{color:#ffcf85}
 .quiz .h2{color:#fff8ec}
 .quiz .sub{margin-top:10px;font:400 16px/1.7 var(--body);color:#e8d8c2}
-.qbox{margin-top:26px;background:#fff8ec;color:var(--ink);border-radius:20px;padding:24px 20px 26px;max-width:680px;box-shadow:0 0 0 4px #3d2620,0 0 0 6px var(--gold)}
+.quiz .eyebrow,.quiz .h2,.quiz .sub{text-align:center}
+.qbox{margin:26px auto 0;background:#fff8ec;color:var(--ink);border-radius:20px;padding:24px 20px 26px;max-width:680px;box-shadow:0 0 0 4px #3d2620,0 0 0 6px var(--gold)}
 .qtop{display:flex;align-items:center;gap:12px;font:700 13px/1 var(--body);color:var(--brick)}
 .bar{flex:1;height:8px;border-radius:99px;background:#ecd3ae;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--brick);transition:width .4s}
@@ -528,8 +542,8 @@ h2,h3{text-wrap:balance}
   <div class="wrap">
     <p class="eyebrow">Staff</p>
     <h2 class="h2">제작 및 진행</h2>
-    <details>
-      <summary>스태프 전체 보기</summary>
+    <details open>
+      <summary>스태프 명단</summary>
       <dl class="slist">
         <div><dt>총괄 기획</dt><dd>신원영</dd></div>
         <div><dt>보조 기획</dt><dd>유문수</dd></div>
@@ -563,6 +577,7 @@ h2,h3{text-wrap:balance}
 <!-- 관람평 -->
 <style>
 .review{padding:56px 0 64px;background:var(--peach)}
+.review .eyebrow,.review .h2{text-align:center}
 .rbox{display:grid;gap:22px;align-items:center;justify-items:center;text-align:center;padding:30px 22px;background:#fff8ec;border:2px dashed var(--brick);border-radius:20px;max-width:720px;margin:26px auto 0}
 .rbox img{width:170px;height:auto;aspect-ratio:382/384;border-radius:8px;border:1px solid rgba(43,21,17,.2)}
 .rbox h3{font:400 24px/1.35 var(--display);color:var(--brick)}
