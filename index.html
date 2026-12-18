@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://dakoran85-glitch.github.io/burning-love/images/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=UnifrakturMaguntia&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 /* 레이아웃 아이디어: 1955년 소도시 극장 간판. 줄무늬 어닝으로 구역을 나누고, 신청 버튼은 화면 아래에 고정 */
 :root{
@@ -59,6 +59,14 @@ h2,h3{text-wrap:balance}
 .sign{font:400 14px/1.5 var(--serif);color:#6b3a1f;margin-bottom:20px}
 .stamp{position:absolute;right:-12px;top:-22px;width:78px;height:78px;background:#fbefd5;border:3px solid var(--brick);border-radius:50%;display:grid;place-items:center;font:400 15px/1.15 var(--display);color:var(--brick);transform:rotate(14deg);opacity:.82;text-align:center}
 .gate .btn{width:100%}
+.micbtn{margin-top:10px;width:100%;min-height:44px;border-radius:999px;border:2px dashed #a8262b;background:#fff6e4;color:#a8262b;font:700 15px/1 var(--body);cursor:pointer}
+.micbox{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#f3e2c2;text-align:center;font:500 14px/1.5 var(--body);color:#6b3a1f}
+.micbox.on{display:block}
+.micbar{height:14px;margin:10px 0 4px;border-radius:7px;background:#e0c9a0;overflow:hidden;position:relative}
+.micbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#f2a33a,#a8262b);transition:width .08s}
+.micbar::after{content:"";position:absolute;top:0;bottom:0;left:70%;width:2px;background:#6b3a1f}
+.decree.shake{animation:shake .25s linear 3}
+@keyframes shake{25%{transform:rotate(-2.4deg) translateX(-4px)}75%{transform:rotate(0) translateX(4px)}}
 .gate .skip{display:inline-block;margin-top:14px;color:#6b3a1f;font-size:14px}
 .gate-foot{margin-top:18px;color:#d9e6f2;text-align:center;font:400 14px/1.5 var(--body)}
 .gate-foot b{color:#ffd58a}
@@ -80,6 +88,8 @@ h2,h3{text-wrap:balance}
       <p class="sign">이 법령은 공연 당일 14시와 18시에 폐지됩니다.</p>
       <button class="btn" id="breakBtn" type="button">법령을 어기고 입장하기 ♥</button>
       <button class="btn ghost" id="skipBtn" type="button" style="width:100%;margin-top:10px;border-color:#6b3a1f;color:#6b3a1f">그냥 입장하기</button>
+      <button class="micbtn" id="micBtn" type="button">🎤 함성이나 박수로 법령 깨기</button>
+      <div class="micbox" id="micBox" aria-live="polite"><span id="micMsg">"와!" 하고 소리치거나 박수를 쳐 보세요</span><div class="micbar" aria-hidden="true"><i id="micLvl"></i></div><small>선까지 차오르면 법령이 풀립니다 · 마이크 소리는 저장하지 않아요</small></div>
     </div>
     <p class="gate-foot">뮤지컬 〈버닝러브〉 <b>2027.1.23(토)</b> 구미 천생아트홀</p>
   </div>
@@ -224,38 +234,79 @@ h2,h3{text-wrap:balance}
   </div>
 </section>
 
-<!-- 줄거리 -->
+<!-- 줄거리: 1955년 신문 호외 -->
 <style>
 .story{background:var(--night);color:#f4e9d6;padding:64px 0 72px;position:relative}
 .story .eyebrow{color:#ffcf85}
 .story .h2{color:#fff8ec}
-.story .grid{display:grid;gap:28px;margin-top:26px}
-.lead{font:700 clamp(19px,4.6vw,24px)/1.6 var(--serif);color:#ffe3b0}
-.meta{margin-top:12px;font:500 14px/1.6 var(--body);color:#cbd9e6}
-.syn{font:400 17px/1.95 var(--serif)}
-.syn p+p{margin-top:16px}
-.syn .end{color:#ffcf85;font-weight:700}
-.laws{margin-top:6px;padding:18px 18px;border:1.5px solid rgba(255,207,133,.5);border-radius:14px;font:400 15px/1.7 var(--body);color:#e6eef6}
-.laws b{color:#ffcf85}
-@media(min-width:860px){.story .grid{grid-template-columns:5fr 7fr;gap:56px}}
+.paper{--ink2:#1e1712;margin-top:26px;background:#f3ead6;background-image:radial-gradient(rgba(90,60,30,.07) 1px,transparent 1px),linear-gradient(180deg,#f6eedc,#ece0c4);background-size:4px 4px,100% 100%;color:var(--ink2);padding:20px 18px 24px;box-shadow:0 24px 50px rgba(0,0,0,.45);transform:rotate(-.6deg);font-family:var(--serif)}
+.np-top{display:flex;justify-content:space-between;gap:8px;font:700 11px/1.3 var(--body);letter-spacing:.06em;border-bottom:1px solid var(--ink2);padding-bottom:6px}
+.np-top .ex{color:#a8262b;letter-spacing:.3em}
+.np-mast{text-align:center;padding:12px 0 8px;border-bottom:4px double var(--ink2)}
+.np-mast b{display:block;font:400 clamp(34px,9vw,64px)/1 "UnifrakturMaguntia",var(--serif)}
+.np-mast small{display:block;margin-top:6px;font:700 12px/1.3 var(--body);letter-spacing:.32em}
+.np-head{text-align:center;padding:16px 0 12px;border-bottom:1px solid var(--ink2)}
+.np-head h3{font:400 clamp(28px,7.4vw,50px)/1.15 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.np-head p{margin-top:10px;font:700 clamp(15px,3.8vw,19px)/1.5 var(--serif);color:#3b2a1e}
+.np-grid{display:grid;gap:18px;padding-top:16px}
+.np-body{font:400 16px/1.85 var(--serif)}
+.np-body p{text-indent:1em}
+.np-body p+p{margin-top:10px}
+.np-body p.dl{text-indent:0}
+.np-body p.dl{font-weight:700}
+.np-body p.dl b{color:#a8262b}
+.np-photo{margin:4px 0 12px;border:1px solid var(--ink2);padding:6px;background:#efe4cb}
+.np-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;filter:grayscale(1) sepia(.35) contrast(1.15)}
+.np-photo figcaption{font:500 12.5px/1.5 var(--body);margin-top:6px;color:#3b2a1e}
+.np-side{display:grid;gap:14px;align-content:start}
+.np-box{border:1.5px solid var(--ink2);padding:12px 14px;font:400 14.5px/1.7 var(--serif)}
+.np-box h4{font:400 17px/1.2 var(--display);border-bottom:1px solid var(--ink2);padding-bottom:6px;margin:0 0 8px}
+.np-box ul{margin:0;padding-left:1.1em}
+.np-box li+li{margin-top:4px}
+.np-law{background:#e8dcc0}
+.np-law ol{margin:0;padding-left:1.3em;font-weight:700}
+.np-ad{text-align:center;border:3px double var(--ink2);padding:14px 12px 16px;background:#f8f0dd}
+.np-ad .t{font:700 11px/1 var(--body);letter-spacing:.3em;color:#a8262b}
+.np-ad .n{font:400 30px/1.1 var(--display);margin:8px 0 4px}
+.np-ad .d{font:700 15px/1.5 var(--body)}
+.np-ad .btn{margin-top:12px;min-height:42px;font-size:15px}
+.np-foot{margin-top:16px;padding-top:8px;border-top:1px solid var(--ink2);font:400 12px/1.5 var(--body);color:#5a4636;text-align:center}
+@media(min-width:860px){.np-body{text-align:justify}.paper{padding:28px 34px 30px}.np-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}.np-body{column-count:2;column-gap:26px;column-rule:1px solid rgba(30,23,18,.35)}.np-photo{break-inside:avoid}.np-side{border-left:1px solid var(--ink2);padding-left:24px}}
 </style>
 <section class="story" id="story">
   <div class="wrap">
     <p class="eyebrow">Synopsis</p>
-    <h2 class="h2">작품 소개와 시놉시스</h2>
-    <div class="grid">
-      <div>
-        <p class="lead">엘비스 프레슬리의 명곡들로 채운 신나는 로큰롤 로맨틱 코미디. 1955년 여름 단 하루 24시간, 작은 마을 전체가 사랑에 흔들린다!</p>
-        <p class="meta">러닝타임 약 90분 · 초등학생 이하 보호자 동반 필수</p>
-        <div class="laws" style="margin-top:22px"><b>이 마을의 법령</b><br>시장 마틸다가 선포한 정숙 법령 때문에 큰 소리로 음악을 듣는 것도, 거리에서 사랑을 표현하는 것도 금지된 마을입니다.</div>
+    <h2 class="h2">줄거리</h2>
+    <article class="paper" aria-label="리버데일 가제트 호외로 보는 줄거리">
+      <div class="np-top"><span>제55권 · 호외</span><span class="ex">EXTRA</span><span>1955년 여름 · 5센트</span></div>
+      <div class="np-mast"><b>The Riverdale Gazette</b><small>리버데일 가제트</small></div>
+      <header class="np-head">
+        <h3>떠돌이 기타리스트 등장,<br>마을 전체가 사랑에 흔들리다</h3>
+        <p>시장 마틸다의 ‘정숙 법령’ 무색… 단 하루 24시간의 소동</p>
+      </header>
+      <div class="np-grid">
+        <div class="np-body">
+          <p class="dl"><b>[리버데일=본지 특파원]</b> 1955년 여름, 미국 중서부의 조용한 마을이 하루아침에 술렁이고 있다. 가죽 재킷을 입은 떠돌이 기타리스트 채드가 오토바이를 타고 마을에 들어선 뒤부터다.</p>
+          <figure class="np-photo"><img src="images/chad.jpg" width="720" height="869" alt="신문 사진처럼 흑백으로 처리한 채드 사진" loading="lazy"><figcaption>▲ 마을에 나타난 문제의 남성 채드. 가죽 재킷과 기타가 눈에 띈다.</figcaption></figure>
+          <p>이 마을은 시장 마틸다가 선포한 ‘정숙 법령’에 따라 큰 소리로 음악을 듣는 것도, 거리에서 사랑을 표현하는 것도 금지돼 있다. 그러나 채드가 나타난 뒤 곳곳에서 마음이 흔들리는 주민들이 잇따르고 있다.</p>
+          <p>가장 먼저 흔들린 사람은 정비공 나탈리다. 평소 오토바이를 사랑하고 마을 밖 넓은 세상과 운명 같은 사랑을 꿈꿔 온 그는 첫눈에 채드에게 반한 것으로 알려졌다. 그러나 채드의 마음은 우아한 미술관 관리인 산드라를 향하고 있다는 것이 주변의 전언이다.</p>
+          <p>한편 최근 채드 곁을 따라다니는 ‘에드’라는 낯선 청년이 목격됐다. 에드의 정체는 아직 밝혀지지 않았다. 본지는 1월 23일 천생아트홀에서 그 진상을 확인할 예정이다.</p>
+          <p>뜨겁게 타오르는 사랑의 하루, 〈버닝러브〉가 지금 시작된다.</p>
+        </div>
+        <aside class="np-side">
+          <div class="np-box np-law"><h4>[공고] 정숙 법령</h4><ol><li>큰 소리로 음악을 듣지 말 것</li><li>거리에서 사랑을 표현하지 말 것</li></ol><p style="margin-top:6px;font-size:13px">리버데일 시장 마틸다</p></div>
+          <div class="np-box"><h4>[인물 동정]</h4><ul>
+            <li>데니스, 나탈리를 향한 짝사랑 여전</li>
+            <li>아빠 짐, 뒤늦은 사랑에 빠진 듯</li>
+            <li>실비아, 그런 짐을 조용히 바라봐</li>
+            <li>딘과 로레인, 엄마들 몰래 만남 포착</li>
+          </ul></div>
+          <div class="np-box"><h4>[오늘의 날씨]</h4>맑음. 오후부터 곳곳에 사랑 소나기.</div>
+          <div class="np-ad"><div class="t">ADVERTISEMENT</div><div class="n">뮤지컬 버닝러브</div><div class="d">1월 23일(토) 14:00 · 18:00<br>구미 천생아트홀 · 약 90분</div><a class="btn apply" href="https://m.site.naver.com/2mFTv" target="_blank" rel="noopener">관람 신청</a></div>
+        </aside>
       </div>
-      <div class="syn">
-        <p>1955년 여름, 미국 중서부의 작은 마을.<br>시장 마틸다가 선포한 ‘정숙 법령’ 때문에 큰 소리로 음악을 듣는 것도, 거리에서 사랑을 표현하는 것도 금지된 이 마을에서, 오토바이를 사랑하는 정비공 나탈리는 마을 밖 넓은 세상과 운명 같은 사랑을 꿈꾼다.</p>
-        <p>어느 날 이 마을에 가죽 재킷을 입은 떠돌이 기타리스트 채드가 오토바이를 타고 나타나고, 나탈리는 첫눈에 그에게 반한다. 하지만 채드의 마음은 우아한 미술관 관리인 산드라를 향하고, 결국 나탈리는 남장을 하고 ‘에드’가 되어 채드 곁에 서기로 하는데….</p>
-        <p>나탈리를 짝사랑하는 데니스, 뒤늦은 사랑에 빠진 아빠 짐, 그런 짐을 바라보는 실비아, 엄마들 몰래 사랑을 키우는 딘과 로레인까지.</p>
-        <p class="end">뜨겁게 타오르는 사랑의 하루, 〈버닝러브〉가 지금 시작된다!</p>
-      </div>
-    </div>
+      <p class="np-foot">엘비스 프레슬리의 명곡으로 채운 로큰롤 로맨틱 코미디 · 초등학생 이하 보호자 동반 필수 · 이 신문은 공연 속 설정입니다</p>
+    </article>
   </div>
 </section>
 
@@ -673,12 +724,13 @@ h2,h3{text-wrap:balance}
   function watch(){clearInterval(timer);timer=setInterval(function(){try{var d=player.getDuration(),t=player.getCurrentTime();
     if(d>0){var left=d-t;if(left<4&&!muted){player.setVolume(Math.max(0,Math.round(+vol.value*left/4)))}if(left<0.6)finish()}}catch(_){}},250)}
   function play(){want=true;if(!ready||muted)return;if(done){done=false;player.seekTo(0,true)}apply();player.playVideo();started=true;watch();ui()}
+  window.blMusic=function(){if(!muted)play()};
   window.onYouTubeIframeAPIReady=function(){
     player=new YT.Player('ytp',{width:200,height:200,videoId:VID,playerVars:{autoplay:0,controls:0,playsinline:1,rel:0},
       events:{onReady:function(){ready=true;if(want)play()},onStateChange:function(e){if(e.data===0)finish()}}});
   };
   var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
-  function first(e){if(e&&box.contains(e.target))return;document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(!muted)play()}
+  function first(e){if(e&&e.target&&(box.contains(e.target)||(e.target.closest&&e.target.closest('#micBtn'))))return;document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(!muted)play()}
   document.addEventListener('pointerdown',first,true);document.addEventListener('keydown',first,true);
   btn.addEventListener('click',function(e){e.stopPropagation();if(!muted&&!started){play();return}muted=!muted;try{localStorage.setItem('bl-mute',muted?'1':'0')}catch(_){}
     if(!muted){play()}else{apply()}ui()});
@@ -712,6 +764,23 @@ h2,h3{text-wrap:balance}
     breakBtn.focus();
     var restore=function(){document.body.style.overflow=''};
     breakBtn.addEventListener('click',function(){openGate(true);restore()});
+    /* 소리로 깨기: 마이크 소리 크기만 재고 저장하지 않음 */
+    var micBtn=document.getElementById('micBtn'),micBox=document.getElementById('micBox'),micMsg=document.getElementById('micMsg'),micLvl=document.getElementById('micLvl'),decree=gate.querySelector('.decree');
+    micBtn.addEventListener('click',function(){
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){micBox.classList.add('on');micMsg.textContent='이 브라우저에서는 마이크를 쓸 수 없어요. 위 버튼으로 입장해 주세요.';return}
+      micBox.classList.add('on');micBtn.disabled=true;micMsg.textContent='마이크 사용을 허용해 주세요';
+      navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+        var AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),src=ac.createMediaStreamSource(stream),an=ac.createAnalyser();
+        an.fftSize=512;src.connect(an);var buf=new Uint8Array(an.fftSize),hold=0,done=false;
+        micMsg.textContent='"와!" 하고 소리치거나 박수를 쳐 보세요';
+        function stop(){stream.getTracks().forEach(function(t){t.stop()});try{ac.close()}catch(e){}}
+        (function loop(){if(done)return;an.getByteTimeDomainData(buf);var sum=0;for(var i=0;i<buf.length;i++){var v=(buf[i]-128)/128;sum+=v*v}
+          var lvl=Math.min(1,Math.sqrt(sum/buf.length)*4);micLvl.style.width=(lvl*100)+'%';
+          if(lvl>0.7){hold++;decree.classList.add('shake')}else{hold=Math.max(0,hold-1)}
+          if(hold>6){done=true;stop();micMsg.textContent='법령 폐지!';setTimeout(function(){openGate(true);restore();if(window.blMusic)window.blMusic()},250);return}
+          requestAnimationFrame(loop)})();
+      }).catch(function(){micBtn.disabled=false;micMsg.textContent='마이크를 쓸 수 없어요. 위 버튼으로 입장해 주세요.'});
+    });
     skipBtn.addEventListener('click',function(){openGate(false);restore()});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!gate.classList.contains('open')){openGate(false);restore()}});
   }
