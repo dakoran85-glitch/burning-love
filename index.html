@@ -40,7 +40,7 @@ h2,h3{text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <noscript><style>.gate{display:none!important}</style></noscript>
-<script>try{(function(){var q=location.search.match(/mode=(day|night)/),s=localStorage.getItem('bl-mode'),h=new Date().getHours();if(q?q[1]==='night':(s?s==='night':(h>=19||h<6)))document.documentElement.classList.add('night')})()}catch(e){}</script>
+<script>try{(function(){var q=location.search.match(/mode=(day|night)/),h=new Date().getHours();if(q?q[1]==='night':(h>=19||h<6))document.documentElement.classList.add('night')})()}catch(e){}</script>
 </head>
 <body>
 
@@ -853,12 +853,13 @@ html.night .foot{background:#0b0614}
 <button class="scrollhint" id="scrollHint" type="button" aria-label="아래로 내려 보기">아래로 내려 보세요 <i aria-hidden="true">↓</i></button>
 <div id="ytwrap" aria-hidden="true"><div id="ytp"></div></div>
 <script>
-/* 낮·밤: 저녁 7시~아침 6시는 밤, 직접 고르면 그 선택을 기억 */
-(function(){var b=document.getElementById('dnBtn'),root=document.documentElement,saved=null;try{saved=localStorage.getItem('bl-mode')}catch(e){}
-  var q=location.search.match(/mode=(day|night)/);var h=new Date().getHours();
-  var night=q?q[1]==='night':(saved?saved==='night':(h>=19||h<6));
+/* 낮·밤: 접속 시간에 맞춰 자동(저녁 7시~아침 6시는 밤). 버튼은 지금 보는 동안만 바꿈 */
+(function(){var b=document.getElementById('dnBtn'),root=document.documentElement,manual=false,q=location.search.match(/mode=(day|night)/);
+  function auto(){var h=new Date().getHours();return h>=19||h<6}
+  var night=q?q[1]==='night':auto();
   function set(n){root.classList.toggle('night',n);b.setAttribute('aria-label',n?'리버데일의 낮으로 바꾸기':'리버데일의 밤으로 바꾸기')}
-  set(night);b.addEventListener('click',function(){night=!night;set(night);try{localStorage.setItem('bl-mode',night?'night':'day')}catch(e){}});
+  set(night);b.addEventListener('click',function(){manual=true;night=!night;set(night)});
+  if(!q)setInterval(function(){if(!manual&&auto()!==night){night=auto();set(night)}},60000);
 })();
 /* 아래로 내려 보세요: 맨 아래에 닿으면 숨김 */
 (function(){var h=document.getElementById('scrollHint');
