@@ -209,7 +209,7 @@ h2,h3{text-wrap:balance}
       </div>
     </div>
     <nav class="more" aria-label="아래 내용 바로가기">
-      <p class="lbl">아래에 더 있어요<i aria-hidden="true">↓</i></p>
+      <p class="lbl">바로 가기</p>
       <ol>
         <li><a href="#story"><span>01</span>줄거리</a></li>
         <li><a href="#cast"><span>02</span>출연진 소개</a></li>
@@ -636,6 +636,9 @@ h2,h3{text-wrap:balance}
 .snd.on button{box-shadow:0 0 0 0 rgba(255,207,133,.6);animation:pulse 1.8s ease-out infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,207,133,0)}100%{box-shadow:0 0 0 0 rgba(255,207,133,0)}}
 @media(max-width:560px){.snd input{display:none}.dock .btn{padding:0 16px}.dock .txt{font-size:12px}}
+.scrollhint{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));z-index:59;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 14px;border:0;border-radius:999px;background:rgba(43,21,17,.78);color:#fff3e0;font:500 12.5px/1 var(--body);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:opacity .3s,visibility .3s;white-space:nowrap}
+.scrollhint i{font-style:normal;display:inline-block;animation:bob 1.4s ease-in-out infinite}
+.scrollhint.hide{opacity:0;visibility:hidden}
 #ytwrap{position:fixed;left:-9999px;top:0;width:200px;height:200px;overflow:hidden}
 </style>
 <div class="dock" id="dock">
@@ -648,8 +651,15 @@ h2,h3{text-wrap:balance}
     <a class="btn apply" href="https://m.site.naver.com/2mFTv" target="_blank" rel="noopener">관람 신청하기</a>
   </div>
 </div>
+<button class="scrollhint" id="scrollHint" type="button" aria-label="아래로 내려 보기">아래로 내려 보세요 <i aria-hidden="true">↓</i></button>
 <div id="ytwrap" aria-hidden="true"><div id="ytp"></div></div>
 <script>
+/* 아래로 내려 보세요: 맨 아래에 닿으면 숨김 */
+(function(){var h=document.getElementById('scrollHint');
+  function chk(){var end=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-140;h.classList.toggle('hide',end)}
+  window.addEventListener('scroll',chk,{passive:true});window.addEventListener('resize',chk);chk();
+  h.addEventListener('click',function(){window.scrollBy({top:window.innerHeight*0.8,behavior:'smooth'})});
+})();
 /* 배경 음악: 유튜브 영상 소리만 재생. 브라우저 정책상 첫 클릭(입장 버튼 등) 뒤에 시작 */
 (function(){
   var VID='Y4kbH8FScME',player=null,ready=false,want=false,started=false;
