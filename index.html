@@ -278,31 +278,32 @@ h2,h3{text-wrap:balance}
 .jb-top{text-align:center;color:#ffcf85;padding:18px 0 6px}
 .jb-top small{display:block;font:700 11px/1 var(--body);letter-spacing:.3em;color:#ffb3a0}
 .jb-top b{display:block;font:400 clamp(26px,6vw,36px)/1.15 var(--script);margin-top:8px;text-shadow:0 0 12px rgba(255,170,80,.7)}
-.jb-win{margin:14px 6px 0;display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:center;padding:14px;border-radius:14px;background:radial-gradient(120% 120% at 30% 0,#3a2a1e,#140b08);border:3px solid #c98a2b;min-height:220px}
-.jb-photo{position:relative}
-.jb-photo img{width:100%;aspect-ratio:720/869;object-fit:cover;border-radius:8px;border:2px solid #ffcf85}
-.jb-disc{position:absolute;right:-14px;bottom:-12px;width:54px;height:54px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#2a2a2a 2px 4px);box-shadow:0 4px 12px rgba(0,0,0,.6)}
+.jb-body{display:grid;grid-template-columns:58% minmax(0,1fr);grid-template-areas:"info info" "photo keys";margin:14px 2px 0}
+.jb-info{grid-area:info;background:#140b08;border-radius:14px 14px 0 0;padding:14px 18px 12px;color:#fff3e0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.jb-info .code{font:400 14px/1 var(--display);color:#ffb3a0;letter-spacing:.1em}
+.jb-info .role{font:400 clamp(26px,6vw,36px)/1.05 var(--display);color:#ffcf85}
+.jb-info .who{font:700 16px/1.3 var(--body)}
+.jb-info p{flex-basis:100%;font:400 14px/1.6 var(--body);color:#ead8c0}
+.jb-info p:empty{display:none}
+.jb-photo{grid-area:photo;position:relative;display:flex;flex-direction:column;background:#140b08;border-radius:0 0 14px 14px;padding:2px 12px 12px}
+.jb-photo::after{content:"";position:absolute;top:0;right:-14px;width:14px;height:14px;background:radial-gradient(circle at 100% 100%,transparent 13.5px,#140b08 14px)}
+.jb-photo .ph{position:relative;flex:1;aspect-ratio:720/869}
+.jb-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:8px;border:2px solid #ffcf85}
+.jb-disc{position:absolute;right:2px;bottom:2px;width:52px;height:52px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#2a2a2a 2px 4px);box-shadow:0 4px 12px rgba(0,0,0,.6)}
 .jb-disc::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--brick);border:2px solid #ffcf85}
 .jb-disc.spin{animation:spin 1.2s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.jb-info{color:#fff3e0}
-.jb-info .code{font:400 14px/1 var(--display);color:#ffb3a0;letter-spacing:.1em}
-.jb-info .role{display:block;font:400 clamp(30px,7vw,40px)/1.05 var(--display);color:#ffcf85;margin-top:6px}
-.jb-info .who{display:block;font:700 17px/1.3 var(--body);margin-top:6px}
-.jb-info p{font:400 14.5px/1.65 var(--body);margin-top:10px;color:#ead8c0}
-.jb-win.flip .jb-photo img,.jb-win.flip .jb-info{animation:flipin .45s ease-out}
-@keyframes flipin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.jb-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 6px 0}
-.jb-key{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;border-radius:10px;border:2px solid #c98a2b;background:#fff3e0;color:var(--ink);cursor:pointer;text-align:left;font:inherit;min-height:52px}
-.jb-key img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:none}
-.jb-key .code{font:400 11px/1 var(--display);color:var(--brick)}
-.jb-key b{font:700 14px/1.2 var(--body);display:block}
-.jb-key span,.jb-key b{display:block}
-.jb-key.on{background:#ffcf85;border-color:#ffcf85;box-shadow:0 0 0 3px rgba(255,207,133,.35),0 0 18px rgba(255,170,80,.6)}
-.jb-grill{height:18px;margin:16px 30px 0;border-radius:9px;background:repeating-linear-gradient(90deg,#c98a2b 0 4px,transparent 4px 10px);opacity:.7}
-@media(min-width:760px){.jb-keys{grid-template-columns:repeat(6,minmax(0,1fr))}.jb-key{flex-direction:column;text-align:center;padding:8px 4px}.jb-key img{width:48px;height:48px}.jukebox{padding:30px 26px 24px}}
-@media(max-width:759px){.jukebox{border-radius:110px 110px 18px 18px;padding-top:34px}.jb-keys{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.jb-key{flex-direction:column;text-align:center;gap:4px;padding:6px 2px}.jb-key img{width:40px;height:40px}.jb-key b{font-size:13px;white-space:nowrap}}
-@media(max-width:420px){.jb-win{grid-template-columns:1fr}.jb-photo{width:62%;margin:0 auto}}
+.jb-body.flip .jb-photo img,.jb-body.flip .jb-info>*{animation:flipin .45s ease-out}
+@keyframes flipin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.jb-keys{grid-area:keys;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;padding:14px 0 0 14px}
+.jb-key{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border-radius:7px;border:2px solid #d9d4cc;background:linear-gradient(180deg,#fffaf0 0,#fff3e0 55%,#ecd6b0 100%);box-shadow:inset 0 -3px 0 rgba(120,60,20,.25),0 3px 0 #3a0a0d;color:var(--ink);cursor:pointer;font:inherit;transition:transform .1s,box-shadow .1s}
+.jb-key .code{font:400 12px/1 var(--display);color:#fff;background:var(--brick);padding:3px 7px;border-radius:999px;letter-spacing:.06em}
+.jb-key b{font:700 15px/1.2 var(--body);white-space:nowrap}
+.jb-key:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 rgba(120,60,20,.25),0 1px 0 #3a0a0d}
+.jb-key.on{background:linear-gradient(180deg,#ffe6a8,#ffcf85);border-color:#ffcf85;box-shadow:0 0 0 2px rgba(255,207,133,.4),0 0 18px rgba(255,170,80,.75),0 1px 0 #3a0a0d;transform:translateY(2px)}
+.jb-grill{height:18px;margin:18px 30px 0;border-radius:9px;background:repeating-linear-gradient(90deg,#c98a2b 0 4px,transparent 4px 10px);opacity:.7}
+@media(min-width:760px){.jukebox{padding:30px 26px 24px}.jb-keys{gap:10px;padding-left:18px}.jb-key b{font-size:17px}}
+@media(max-width:759px){.jukebox{border-radius:110px 110px 18px 18px;padding-top:34px}.jb-body{grid-template-columns:56% minmax(0,1fr)}.jb-photo{padding:2px 8px 8px}.jb-keys{gap:6px;padding:10px 0 0 10px}.jb-key b{font-size:13px}.jb-key .code{font-size:10px;padding:2px 6px}.jb-disc{width:40px;height:40px}.jb-info{padding:12px 14px 10px}}
 .fine{margin-top:18px;font:400 13px/1.6 var(--body);color:#6b4a38;text-align:center}
 </style>
 <section class="cast" id="cast">
@@ -323,11 +324,11 @@ h2,h3{text-wrap:balance}
     </div>
     <div class="jukebox" id="jukebox">
       <div class="jb-top"><small>RIVERDALE JUKEBOX · 1955</small><b>Pick a Star</b></div>
-      <div class="jb-win" id="jbWin" aria-live="polite">
-        <div class="jb-photo"><img id="jbImg" src="images/jim.jpg" width="720" height="869" alt="짐 역 박규호"><span class="jb-disc" id="jbDisc" aria-hidden="true"></span></div>
-        <div class="jb-info"><span class="code" id="jbCode">A1</span><span class="role" id="jbRole">짐</span><span class="who" id="jbWho">박규호</span><p id="jbDesc"></p></div>
+      <div class="jb-body" id="jbWin">
+        <div class="jb-info" aria-live="polite"><span class="code" id="jbCode">A1</span><span class="role" id="jbRole">짐</span><span class="who" id="jbWho">박규호</span><p id="jbDesc"></p></div>
+        <div class="jb-photo"><div class="ph"><img id="jbImg" src="images/jim.jpg" width="720" height="869" alt="짐 역 박규호"></div><span class="jb-disc" id="jbDisc" aria-hidden="true"></span></div>
+      <div class="jb-keys" role="group" aria-label="출연진 고르기"><button class="jb-key on" type="button" data-i="0" aria-pressed="true"><span class="code">A1</span><b>짐</b></button><button class="jb-key" type="button" data-i="1" aria-pressed="false"><span class="code">A2</span><b>실비아</b></button><button class="jb-key" type="button" data-i="2" aria-pressed="false"><span class="code">A3</span><b>로레인</b></button><button class="jb-key" type="button" data-i="3" aria-pressed="false"><span class="code">A4</span><b>데니스</b></button><button class="jb-key" type="button" data-i="4" aria-pressed="false"><span class="code">A5</span><b>산드라</b></button><button class="jb-key" type="button" data-i="5" aria-pressed="false"><span class="code">A6</span><b>마틸다</b></button><button class="jb-key" type="button" data-i="6" aria-pressed="false"><span class="code">B1</span><b>딘</b></button><button class="jb-key" type="button" data-i="7" aria-pressed="false"><span class="code">B2</span><b>얼</b></button><button class="jb-key" type="button" data-i="8" aria-pressed="false"><span class="code">B3</span><b>맥</b></button><button class="jb-key" type="button" data-i="9" aria-pressed="false"><span class="code">B4</span><b>잭</b></button><button class="jb-key" type="button" data-i="10" aria-pressed="false"><span class="code">B5</span><b>빌리</b></button><button class="jb-key" type="button" data-i="11" aria-pressed="false"><span class="code">B6</span><b>앙상블</b></button></div>
       </div>
-      <div class="jb-keys" role="group" aria-label="출연진 고르기"><button class="jb-key on" type="button" data-i="0" aria-pressed="true"><img src="images/jim.jpg" width="720" height="869" alt="" loading="lazy"><span class="code">A1</span><b>짐</b></button><button class="jb-key" type="button" data-i="1" aria-pressed="false"><img src="images/sylvia.jpg" width="720" height="869" alt="" loading="lazy"><span class="code">A2</span><b>실비아</b></button><button class="jb-key" type="button" data-i="2" aria-pressed="false"><img src="images/lorraine.jpg" width="720" height="869" alt="" loading="lazy"><span class="code">A3</span><b>로레인</b></button><button class="jb-key" type="button" data-i="3" aria-pressed="false"><img src="images/dennis.jpg" width="720" height="869" alt="" loading="lazy"><span class="code">A4</span><b>데니스</b></button><button class="jb-key" type="button" data-i="4" aria-pressed="false"><img src="images/sandra.jpg" width="720" height="869" alt="" loading="lazy"><span class="code">A5</span><b>산드라</b></button><button class="jb-key" type="button" data-i="5" aria-pressed="false"><img src="images/matilda.jpg" width="720" height="869" alt="" loading="lazy"><span class="code">A6</span><b>마틸다</b></button><button class="jb-key" type="button" data-i="6" aria-pressed="false"><img src="images/dean.jpg" width="720" height="869" alt="" loading="lazy"><span class="code">B1</span><b>딘</b></button><button class="jb-key" type="button" data-i="7" aria-pressed="false"><img src="images/earl.jpg" width="720" height="869" alt="" loading="lazy"><span class="code">B2</span><b>얼</b></button><button class="jb-key" type="button" data-i="8" aria-pressed="false"><img src="images/mack.jpg" width="720" height="869" alt="" loading="lazy"><span class="code">B3</span><b>맥</b></button><button class="jb-key" type="button" data-i="9" aria-pressed="false"><img src="images/jack.jpg" width="720" height="869" alt="" loading="lazy"><span class="code">B4</span><b>잭</b></button><button class="jb-key" type="button" data-i="10" aria-pressed="false"><img src="images/billy.jpg" width="720" height="869" alt="" loading="lazy"><span class="code">B5</span><b>빌리</b></button><button class="jb-key" type="button" data-i="11" aria-pressed="false"><img src="images/ensemble.jpg" width="720" height="869" alt="" loading="lazy"><span class="code">B6</span><b>앙상블</b></button></div>
       <div class="jb-grill" aria-hidden="true"></div>
     </div>
     <p class="fine">버튼을 누르면 쥬크박스가 그 배우를 틀어 줍니다. 출연진 사진은 공연 분위기를 담은 콘셉트 이미지입니다.</p>
