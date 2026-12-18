@@ -889,12 +889,16 @@ html.night .foot{background:#0b0614}
   var muted=false;try{muted=localStorage.getItem('bl-mute')==='1';var v=localStorage.getItem('bl-vol');if(v)vol.value=v}catch(e){}
   function ui(){var on=started&&!muted;box.classList.toggle('on',on);btn.setAttribute('aria-pressed',muted?'true':'false');
     btn.setAttribute('aria-label',muted?'배경 음악 켜기':'배경 음악 끄기');btn.innerHTML='<span aria-hidden="true">'+(muted?'🔇':(done?'▶':'🔊'))+'</span>';if(done&&!muted){btn.setAttribute('aria-label','배경 음악 다시 듣기')}}
-  function apply(){if(!ready)return;player.setVolume(+vol.value);if(muted||+vol.value===0){player.mute()}else{player.unMute()}}
+  /* 라디오 오프닝 멘트: 음악은 그 아래 작게 깔렸다가 멘트가 끝나면 커짐 */
+  var radio=new Audio('audio/radio.mp3'),introOn=false,duck=false;radio.preload='auto';
+  radio.addEventListener('ended',function(){duck=false;apply()});
+  function intro(){if(introOn)return;introOn=true;duck=true;radio.volume=Math.min(1,Math.max(.2,+vol.value/100*1.6));radio.muted=muted;var pr=radio.play();if(pr&&pr.catch)pr.catch(function(){duck=false;apply()})}
+  function apply(){radio.muted=muted;if(!ready)return;player.setVolume(duck?Math.round(+vol.value*.18):+vol.value);if(muted||+vol.value===0){player.mute()}else{player.unMute()}}
   var done=false,timer=null;
   function finish(){if(done)return;done=true;started=false;clearInterval(timer);try{player.pauseVideo()}catch(_){}ui()}
   function watch(){clearInterval(timer);timer=setInterval(function(){try{var d=player.getDuration(),t=player.getCurrentTime();
     if(d>0){var left=d-t;if(left<4&&!muted){player.setVolume(Math.max(0,Math.round(+vol.value*left/4)))}if(left<0.6)finish()}}catch(_){}},250)}
-  function play(){want=true;if(!ready||muted)return;if(done){done=false;player.seekTo(0,true)}apply();player.playVideo();started=true;watch();ui()}
+  function play(){want=true;if(muted)return;intro();if(!ready)return;if(done){done=false;player.seekTo(0,true)}apply();player.playVideo();started=true;watch();ui()}
   window.blMusic=function(){if(!muted)play()};
   window.onYouTubeIframeAPIReady=function(){
     player=new YT.Player('ytp',{width:200,height:200,videoId:VID,playerVars:{autoplay:0,controls:0,playsinline:1,rel:0},
