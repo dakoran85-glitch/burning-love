@@ -499,14 +499,16 @@ h2,h3{text-wrap:balance}
     </form>
     <div class="idout" id="idOut">
       <canvas id="idCanvas" width="1200" height="760" role="img" aria-label="리버데일 주민증"></canvas>
+      <div class="idacts"><label class="btn ghost" for="idCam">📷 사진 찍어 넣기</label><label class="btn ghost" for="idPick">🖼 앨범에서 고르기</label>
+        <input type="file" id="idCam" accept="image/*" capture="user" hidden><input type="file" id="idPick" accept="image/*" hidden></div>
       <div class="idacts"><button class="btn" type="button" id="idSave">이미지 저장</button><button class="btn ghost" type="button" id="idShare">공유하기</button></div>
-      <p class="idhint" id="idHint">이름은 이 화면에서만 쓰이고 어디에도 저장되지 않습니다.</p>
+      <p class="idhint" id="idHint">이름과 사진은 이 화면에서만 쓰이고 어디에도 올라가거나 저장되지 않습니다.</p>
     </div>
   </div>
 </section>
 <script>
 (function(){
-  var f=document.getElementById('idForm'),inp=document.getElementById('idName'),out=document.getElementById('idOut'),cv=document.getElementById('idCanvas'),hint=document.getElementById('idHint'),cx=cv.getContext('2d'),last='';
+  var f=document.getElementById('idForm'),inp=document.getElementById('idName'),out=document.getElementById('idOut'),cv=document.getElementById('idCanvas'),hint=document.getElementById('idHint'),cx=cv.getContext('2d'),last='',photo=null;
   function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
   function num(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%9000;return '1955-0123-'+String(1000+h)}
   function draw(name){
@@ -517,8 +519,9 @@ h2,h3{text-wrap:balance}
     cx.fillStyle='#fff3e0';cx.textAlign='center';cx.font='56px "Black Han Sans", sans-serif';cx.fillText('리버데일 주민증',W/2,138);
     cx.fillStyle='#6b3a1f';cx.font='700 22px "Noto Sans KR", sans-serif';cx.fillText('RIVERDALE TOWN HALL · RESIDENT CARD · 1955',W/2,205);
     // 사진 칸
-    cx.fillStyle='#e6d2ab';rr(90,240,300,380,16);cx.fill();cx.strokeStyle='#6b3a1f';cx.lineWidth=4;cx.stroke();
-    cx.font='150px serif';cx.fillText('🎸',240,470);
+    cx.fillStyle='#e6d2ab';rr(90,240,300,380,16);cx.fill();
+    if(photo){cx.save();rr(90,240,300,380,16);cx.clip();cx.drawImage(photo,90,240,300,380);cx.restore()}else{cx.font='150px serif';cx.fillText('🎸',240,470)}
+    cx.strokeStyle='#6b3a1f';cx.lineWidth=4;rr(90,240,300,380,16);cx.stroke();
     cx.textAlign='left';var x=440,y=290;
     function row(k,v,big){cx.fillStyle='#a8262b';cx.font='700 24px "Noto Sans KR", sans-serif';cx.fillText(k,x,y);cx.fillStyle='#2b1511';cx.font=(big?'64px "Black Han Sans"':'700 34px "Gowun Batang"')+', serif';cx.fillText(v,x+130,y+(big?10:4));cx.strokeStyle='rgba(43,21,17,.3)';cx.lineWidth=2;cx.setLineDash([6,6]);cx.beginPath();cx.moveTo(x,y+(big?34:22));cx.lineTo(W-90,y+(big?34:22));cx.stroke();cx.setLineDash([]);y+=big?92:72}
     row('성명',name,true);row('주민번호',num(name));row('주소','리버데일 메인 스트리트');row('특이사항','정숙 법령 위반 우려 있음');
@@ -531,6 +534,15 @@ h2,h3{text-wrap:balance}
   f.addEventListener('submit',function(e){e.preventDefault();var n=inp.value.trim().slice(0,12);if(!n)return;last=n;
     var go=function(){draw(n);out.classList.add('on');out.scrollIntoView({behavior:'smooth',block:'center'})};
     if(document.fonts&&document.fonts.load){Promise.all(['56px "Black Han Sans"','700 34px "Gowun Batang"','700 22px "Noto Sans KR"'].map(function(x){return document.fonts.load(x,'리버데일주민증가')})).then(go,go)}else go()});
+  /* 사진: 사진 칸 비율로 잘라 1955년 느낌(세피아)으로 */
+  function setPhoto(file){if(!file)return;var url=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){var c=document.createElement('canvas');c.width=600;c.height=760;var x=c.getContext('2d');
+      var r=Math.max(600/im.width,760/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(600-w)/2,(760-h)/2.6,w,h);
+      var d=x.getImageData(0,0,600,760),a=d.data;for(var i=0;i<a.length;i+=4){var R=a[i],G=a[i+1],B=a[i+2];
+        a[i]=Math.min(255,R*.393+G*.769+B*.189);a[i+1]=Math.min(255,R*.349+G*.686+B*.168);a[i+2]=Math.min(255,R*.272+G*.534+B*.131)}
+      x.putImageData(d,0,0);photo=c;URL.revokeObjectURL(url);if(last)draw(last)};
+    im.onerror=function(){hint.textContent='사진을 불러오지 못했어요. 다른 사진으로 해 주세요.'};im.src=url}
+  ['idCam','idPick'].forEach(function(id){var el=document.getElementById(id);el.addEventListener('change',function(){setPhoto(el.files&&el.files[0]);el.value=''})});
   function blob(cb){cv.toBlob(function(b){cb(b)},'image/png')}
   document.getElementById('idSave').addEventListener('click',function(){var a=document.createElement('a');a.download='리버데일_주민증_'+last+'.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();hint.textContent='저장되지 않으면 이미지를 길게 눌러 저장해 주세요.'});
   document.getElementById('idShare').addEventListener('click',function(){
