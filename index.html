@@ -69,6 +69,7 @@ h2,h3{text-wrap:balance}
 .decree.shake{animation:shake .25s linear 3}
 @keyframes shake{25%{transform:rotate(-2.4deg) translateX(-4px)}75%{transform:rotate(0) translateX(4px)}}
 .gate .skip{display:inline-block;margin-top:14px;color:#6b3a1f;font-size:14px}
+.vol-warn{margin:-8px 0 16px;padding:8px 10px;border-radius:8px;background:#f3e2c2;font:700 13.5px/1.5 var(--body);color:#6b3a1f}
 .gate-foot{margin-top:18px;color:#d9e6f2;text-align:center;font:400 14px/1.5 var(--body)}
 .gate-foot b{color:#ffd58a}
 .heart{position:fixed;z-index:101;pointer-events:none;color:#ff5a64;font-size:26px;animation:rise 1.4s ease-out forwards}
@@ -87,6 +88,7 @@ h2,h3{text-wrap:balance}
         <li><span>셋</span>떠돌이 기타리스트를 마을에 들이지 말 것</li>
       </ol>
       <p class="sign">이 법령은 공연 당일 14시와 18시에 폐지됩니다.</p>
+      <p class="vol-warn">🔊 입장하면 음악이 나옵니다. 휴대폰 음량을 먼저 확인해 주세요.</p>
       <button class="btn" id="breakBtn" type="button">법령을 어기고 입장하기 ♥</button>
       <button class="btn ghost" id="skipBtn" type="button" style="width:100%;margin-top:10px;border-color:#6b3a1f;color:#6b3a1f">그냥 입장하기</button>
       <button class="micbtn" id="micBtn" type="button">🎤 함성이나 박수로 법령 깨기</button>
@@ -890,15 +892,18 @@ html.night .foot{background:#0b0614}
   function ui(){var on=started&&!muted;box.classList.toggle('on',on);btn.setAttribute('aria-pressed',muted?'true':'false');
     btn.setAttribute('aria-label',muted?'배경 음악 켜기':'배경 음악 끄기');btn.innerHTML='<span aria-hidden="true">'+(muted?'🔇':(done?'▶':'🔊'))+'</span>';if(done&&!muted){btn.setAttribute('aria-label','배경 음악 다시 듣기')}}
   /* 라디오 오프닝 멘트: 음악은 그 아래 작게 깔렸다가 멘트가 끝나면 커짐 */
-  var radio=new Audio('audio/radio.mp3'),introOn=false,duck=false;radio.preload='auto';
-  radio.addEventListener('ended',function(){duck=false;apply()});
-  function intro(){if(introOn)return;introOn=true;duck=true;radio.volume=Math.min(1,Math.max(.2,+vol.value/100*1.6));radio.muted=muted;var pr=radio.play();if(pr&&pr.catch)pr.catch(function(){duck=false;apply()})}
-  function apply(){radio.muted=muted;if(!ready)return;player.setVolume(duck?Math.round(+vol.value*.18):+vol.value);if(muted||+vol.value===0){player.mute()}else{player.unMute()}}
+  var radio=new Audio('audio/radio.mp3'),introOn=false,duck=false,gain=0,gTarget=1,gTimer=null;
+  function ramp(to,sec){gTarget=to;clearInterval(gTimer);var step=Math.abs(to-gain)/(sec*10)||1;gTimer=setInterval(function(){gain=gain<gTarget?Math.min(gTarget,gain+step):Math.max(gTarget,gain-step);setVol();if(gain===gTarget)clearInterval(gTimer)},100)}
+  function setVol(){if(ready&&!fadingOut)player.setVolume(Math.round(+vol.value*gain))}
+  var fadingOut=false;radio.preload='auto';
+  radio.addEventListener('ended',function(){duck=false;ramp(1,2.5)});
+  function intro(){if(introOn)return;introOn=true;duck=true;radio.volume=Math.min(1,Math.max(.2,+vol.value/100*1.6));radio.muted=muted;var pr=radio.play();if(pr&&pr.catch)pr.catch(function(){duck=false;ramp(1,3)})}
+  function apply(){radio.muted=muted;if(!ready)return;setVol();if(muted||+vol.value===0){player.mute()}else{player.unMute()}}
   var done=false,timer=null;
   function finish(){if(done)return;done=true;started=false;clearInterval(timer);try{player.pauseVideo()}catch(_){}ui()}
   function watch(){clearInterval(timer);timer=setInterval(function(){try{var d=player.getDuration(),t=player.getCurrentTime();
-    if(d>0){var left=d-t;if(left<4&&!muted){player.setVolume(Math.max(0,Math.round(+vol.value*left/4)))}if(left<0.6)finish()}}catch(_){}},250)}
-  function play(){want=true;if(muted)return;intro();if(!ready)return;if(done){done=false;player.seekTo(0,true)}apply();player.playVideo();started=true;watch();ui()}
+    if(d>0){var left=d-t;if(left<4&&!muted){fadingOut=true;player.setVolume(Math.max(0,Math.round(+vol.value*left/4)))}if(left<0.6)finish()}}catch(_){}},250)}
+  function play(){want=true;if(muted)return;var first=!introOn;intro();if(!ready)return;if(done){done=false;fadingOut=false;player.seekTo(0,true)}if(!started){gain=0;ramp(duck?.18:1,duck?1.5:3)}apply();player.playVideo();started=true;watch();ui()}
   window.blMusic=function(){if(!muted)play()};
   window.onYouTubeIframeAPIReady=function(){
     player=new YT.Player('ytp',{width:200,height:200,videoId:VID,playerVars:{autoplay:0,controls:0,playsinline:1,rel:0},
