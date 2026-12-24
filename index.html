@@ -914,6 +914,9 @@ html.night .foot{background:#0b0614}
   var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
   function first(e){if(e&&e.target&&(box.contains(e.target)||(e.target.closest&&e.target.closest('#micBtn'))))return;['click','touchend','keydown'].forEach(function(ev){document.removeEventListener(ev,first,true)});if(!muted)play()}
   ['click','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,first,true)});
+  /* 휴대폰에서 영상이 늦게 준비돼 첫 터치 때 못 틀었으면, 다음 터치 때 다시 틀기 */
+  function retry(){try{if(!ready||muted||done||!want)return;var st=player.getPlayerState();if(st===1){['click','touchend'].forEach(function(ev){document.removeEventListener(ev,retry,true)});return}if(st!==3){player.playVideo();started=true;watch();ui()}}catch(_){}}
+  ['click','touchend'].forEach(function(ev){document.addEventListener(ev,retry,true)});
   btn.addEventListener('click',function(e){e.stopPropagation();if(!muted&&!started){play();return}muted=!muted;try{localStorage.setItem('bl-mute',muted?'1':'0')}catch(_){}
     if(!muted){play()}else{apply()}ui()});
   vol.addEventListener('input',function(){try{localStorage.setItem('bl-vol',vol.value)}catch(_){}if(+vol.value>0&&muted){muted=false;try{localStorage.setItem('bl-mute','0')}catch(_){}play()}apply();ui()});
