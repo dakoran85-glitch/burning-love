@@ -536,7 +536,7 @@ h2,h3{text-wrap:balance}
   }
   f.addEventListener('submit',function(e){e.preventDefault();var n=inp.value.trim().slice(0,12);if(!n)return;last=n;
     var go=function(){draw(n);out.classList.add('on');out.scrollIntoView({behavior:'smooth',block:'center'})};
-    if(document.fonts&&document.fonts.load){Promise.all(['56px "Black Han Sans"','700 34px "Gowun Batang"','700 22px "Noto Sans KR"'].map(function(x){return document.fonts.load(x,'리버데일주민증가')})).then(go,go)}else go()});
+    if(document.fonts&&document.fonts.load){var tx=n+'리버데일주민증메인스트리트정숙법령금지령음악위반우려있음위사람은년월일천생아트홀에출두할것시장마틸다성명주민번호주소특이사항뮤지컬버닝러브토구미0123456789';Promise.all(['56px "Black Han Sans"','64px "Black Han Sans"','700 34px "Gowun Batang"','700 24px "Gowun Batang"','700 22px "Noto Sans KR"','22px "Noto Sans KR"'].map(function(x){return document.fonts.load(x,tx)})).then(go,go)}else go()});
   /* 사진: 사진 칸 비율로 잘라 1955년 느낌(세피아)으로 */
   function setPhoto(file){if(!file)return;var url=URL.createObjectURL(file),im=new Image();
     im.onload=function(){var c=document.createElement('canvas');c.width=600;c.height=760;var x=c.getContext('2d');
